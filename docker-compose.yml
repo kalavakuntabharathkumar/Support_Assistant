@@ -1,0 +1,11 @@
+services:
+ api:
+  build: ./backend
+  environment: {USE_AWS: "false", MYSQL_HOST: mysql, MYSQL_USER: support, MYSQL_PASSWORD: support, MYSQL_DATABASE: support_assistant}
+  ports: ["8000:8000"]
+  depends_on: [mysql]
+ mysql:
+  image: mysql:8
+  environment: {MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: support_assistant, MYSQL_USER: support, MYSQL_PASSWORD: support}
+  ports: ["3306:3306"]
+  volumes: ["./backend/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro"]

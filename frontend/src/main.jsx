@@ -1,0 +1,1 @@
+import React from 'react';import{createRoot}from'react-dom/client';import Chat from './Chat.jsx';import './style.css';createRoot(document.getElementById('root')).render(<Chat/>);
