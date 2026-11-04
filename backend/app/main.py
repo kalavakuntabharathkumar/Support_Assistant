@@ -1,3 +1,4 @@
+# Bedrock and S3 integration are opt-in so local development works without AWS credentials.
 from fastapi import FastAPI
 from pydantic import BaseModel,Field
 from .config import settings
